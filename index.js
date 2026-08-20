@@ -184,7 +184,6 @@ app.get('/', (req, res) => {
 });
 
 app.get('/tutorial', (req, res) => {
-
   res.send(`
     <!DOCTYPE html>
     <html>
@@ -442,7 +441,6 @@ function createBot() {
       if (config.discord?.events?.disconnect) {
         sendDiscordWebhook(`Kicked: ${kickReason}`, 0xff0000);
       }
-
     });
 
     bot.on('end', (reason) => {
@@ -461,7 +459,6 @@ function createBot() {
     bot.on('error', (err) => {
       console.log(`[Bot] Error: ${err.message}`);
       pushError({ type: 'error', message: err.message, time: Date.now() });
-
     });
 
   } catch (err) {
@@ -749,7 +746,6 @@ function combatModule(bot, mcData) {
     if (now - lastAttackTime < 620) return;
 
     try {
-
       if (lockedTarget && now < lockedTargetExpiry && bot.entities[lockedTarget.id] && lockedTarget.position) {
         if (bot.entity.position.distanceTo(lockedTarget.position) < 4) {
           bot.attack(lockedTarget);
@@ -783,7 +779,6 @@ function combatModule(bot, mcData) {
           return foodData && foodData.foodPoints > 0;
         });
         if (food) {
-
           bot.equip(food, 'hand')
             .then(() => {
               if (bot && botState.connected) return bot.consume();
@@ -830,7 +825,6 @@ function bedModule(bot, mcData) {
 }
 
 function chatModule(bot) {
-
   const tpWhitelist = config.chat?.tpWhitelist || [];
 
   bot.on('chat', (username, message) => {
@@ -892,7 +886,6 @@ function sendDiscordWebhook(content, color = 0x0099ff) {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-
       'Content-Length': Buffer.byteLength(payload, 'utf8')
     }
   };
@@ -939,11 +932,7 @@ process.on('SIGTERM', () => console.log('[System] SIGTERM received - staying ali
 process.on('SIGINT',  () => console.log('[System] SIGINT received - staying alive.'));
 
 console.log('='.repeat(50));
-console.log('  Minecraft AFK Bot - Fixed Edition');
-console.log('='.repeat(50));
-console.log(`Server:         ${config.server.ip}:${config.server.port}`);
-console.log(`Bot Username:   ${process.env.BOT_USERNAME || config['bot-account'].username}`);
-console.log(`Auto-Reconnect: ${config.utils['auto-reconnect'] ? 'Enabled' : 'Disabled'}`);
+console.log('  Minecraft AFK Bot  ');
 console.log('='.repeat(50));
 
 createBot();
